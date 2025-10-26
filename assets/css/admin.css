@@ -1,0 +1,46 @@
+/* Admin Styles for Lesson Post Type */
+
+.post-type-lesson .dashicons-calendar-alt::before {
+	content: '\f145';
+}
+
+/* Lesson Meta Box Styles */
+.lesson-meta-box {
+	padding: 15px;
+}
+
+.lesson-meta-box .meta-field {
+	margin-bottom: 15px;
+}
+
+.lesson-meta-box label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: 600;
+	color: #333;
+}
+
+.lesson-meta-box input[type="text"],
+.lesson-meta-box input[type="time"],
+.lesson-meta-box textarea {
+	width: 100%;
+	padding: 8px 12px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+	font-size: 13px;
+}
+
+.lesson-meta-box textarea {
+	resize: vertical;
+	min-height: 80px;
+}
+
+.lesson-meta-box input[type="text"]:focus,
+.lesson-meta-box input[type="time"]:focus,
+.lesson-meta-box textarea:focus {
+	border-color: #5a9b8f;
+	outline: none;
+	box-shadow: 0 0 0 2px rgba(90, 155, 143, 0.1);
+}
+
