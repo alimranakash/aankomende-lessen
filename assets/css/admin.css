@@ -43,4 +43,9 @@
 	outline: none;
 	box-shadow: 0 0 0 2px rgba(90, 155, 143, 0.1);
 }
-
+.al-card-toggle[aria-expanded="true"] svg:first-child { display: none; }
+.al-card-toggle[aria-expanded="false"] svg:last-child { display: none; }
+.al-card-toggle svg {
+    width: 15px !important;
+    height: 15px !important;
+}

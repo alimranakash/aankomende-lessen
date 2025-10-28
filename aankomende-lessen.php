@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Aankomende Lessen
  * Description: A custom Elementor widget for displaying upcoming lessons with expandable cards
- * Version: 	1.0.2
+ * Version: 	1.0.4
  * Author:      Al Imran Akash
  * Author URI:  https://profiles.wordpress.org/al-imran-akash/
  * License: GPL v2 or later
@@ -44,6 +44,7 @@ class Aankomende_Lessen_Plugin {
 
 		// Enqueue admin styles
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_styles' ) );
+		add_action( 'wp_enqueue_style', array( $this, 'enqueue_front_styles' ) );
 	}
 
 	/**
@@ -77,6 +78,13 @@ class Aankomende_Lessen_Plugin {
 			array(),
 			AANKOMENDE_LESSEN_VERSION
 		);
+	}
+
+	/**
+	 * Enqueue admin styles
+	 */
+	public function enqueue_front_styles() {
+	    wp_enqueue_style( 'elementor-icons', 'https://toptotoeyoga.nl/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css', [], time() );
 	}
 }
 

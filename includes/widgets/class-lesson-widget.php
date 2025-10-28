@@ -56,7 +56,7 @@ class Lesson_Widget extends Widget_Base {
 	 * Get style dependencies
 	 */
 	public function get_style_depends() {
-		return array( 'aankomende-lessen-widget' );
+		return array( 'aankomende-lessen-widget', 'elementor-icons', 'elementor-icons-css' );
 	}
 
 	/**
@@ -109,6 +109,31 @@ class Lesson_Widget extends Widget_Base {
 				),
 			)
 		);
+
+		$this->add_control(
+		    'accordion_open_icon',
+		    [
+		        'label' => __( 'Open Icon', 'aankomende-lessen' ),
+		        'type' => Controls_Manager::ICONS,
+		        'default' => [
+		            'value' => 'eicon-chevron-up',
+		            'library' => 'elementor',
+		        ],
+		    ]
+		);
+
+		$this->add_control(
+		    'accordion_close_icon',
+		    [
+		        'label' => __( 'Close Icon', 'aankomende-lessen' ),
+		        'type' => Controls_Manager::ICONS,
+		        'default' => [
+		            'value' => 'eicon-chevron-down',
+		            'library' => 'elementor',
+		        ],
+		    ]
+		);
+
 
 		// Repeater for lessons
 		$repeater = new Repeater();
@@ -603,10 +628,14 @@ class Lesson_Widget extends Widget_Base {
 	 * Render individual lesson card
 	 */
 	private function render_lesson_card( $lesson, $index ) {
-		$settings = $this->get_settings_for_display();
-		$accordion_style = isset( $settings['accordion_style'] ) ? $settings['accordion_style'] : 'expanded';
-		$image_size = isset( $settings['image_size'] ) ? $settings['image_size'] : 'large';
-		$is_expanded = 'expanded' === $accordion_style;
+		$settings 			= $this->get_settings_for_display();
+		$accordion_style 	= isset( $settings['accordion_style'] ) ? $settings['accordion_style'] : 'expanded';
+		$image_size 		= isset( $settings['image_size'] ) ? $settings['image_size'] : 'large';
+		$is_expanded 		= 'expanded' === $accordion_style;
+		
+		$open_icon  = ! empty( $settings['open_icon'] ) ? $settings['open_icon'] : ['value' => 'fas fa-chevron-down', 'library' => 'fa-solid'];
+		$close_icon = ! empty( $settings['close_icon'] ) ? $settings['close_icon'] : ['value' => 'fas fa-chevron-up', 'library' => 'fa-solid'];
+
 
 		// Extract lesson data
 		$lesson_image = isset( $lesson['lesson_image'] ) ? $lesson['lesson_image'] : array();
@@ -664,8 +693,10 @@ class Lesson_Widget extends Widget_Base {
 
 				<!-- Right: Toggle Button with Arrow -->
 				<button class="al-card-toggle" aria-expanded="<?php echo $is_expanded ? 'true' : 'false'; ?>">
-					<i class="eicon-chevron-down"></i>
+					<?php \Elementor\Icons_Manager::render_icon( $open_icon, [ 'aria-hidden' => 'true' ] ); ?>
+					<?php \Elementor\Icons_Manager::render_icon( $close_icon, [ 'aria-hidden' => 'true' ] ); ?>
 				</button>
+
 			</div>
 
 			<!-- Expanded Content Section -->

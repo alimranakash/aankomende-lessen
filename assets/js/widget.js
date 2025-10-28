@@ -65,9 +65,11 @@
 		if (isExpanded) {
 			// Collapse
 			updateCardState(card, content, toggle, false);
+			$('.al-card-toggle svg').hide();
 		} else {
 			// Expand
 			updateCardState(card, content, toggle, true);
+			$('.al-card-toggle svg').hide();
 		}
 	}
 
